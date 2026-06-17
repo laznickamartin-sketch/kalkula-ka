@@ -1,0 +1,30 @@
+name: Sestavit Kalkulacku pro Windows
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Stáhnout kód
+        uses: actions/checkout@v4
+
+      - name: Nainstalovat Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Nainstalovat PyInstaller
+        run: pip install pyinstaller
+
+      - name: Sestavit .exe
+        run: pyinstaller --onefile --windowed --name "Kalkulacka" kalkulacka.py
+
+      - name: Uložit výsledek
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kalkulacka-Windows
+          path: dist/Kalkulacka.exe
